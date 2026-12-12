@@ -1,0 +1,354 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default Theme: Corporate Light (HERA Apparel · Blanco Puro #FFFFFF y Azul Marino #002B49) */
+:root {
+  --bg-app: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F1F5F9;
+  --border: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --text-primary: #0B1B2B;
+  --text-secondary: #475569;
+  --text-tertiary: #64748B;
+  --accent: #002B49;
+  --ring: rgb(0 43 73 / 0.25);
+
+  --background: #F8FAFC;
+  --foreground: #0B1B2B;
+  --card: #FFFFFF;
+  --card-foreground: #0B1B2B;
+  color-scheme: light;
+}
+
+/* Optional Dark Mode (activado sólo si el usuario lo elige explícitamente) */
+html.dark {
+  --bg-app: #06111B;
+  --bg-surface: #0F2131;
+  --bg-card: #0F2131;
+  --bg-hover: #152A3D;
+  --border: #1E3548;
+  --border-hover: #56718C;
+  --text-primary: #E8EEF4;
+  --text-secondary: #93A4B6;
+  --text-tertiary: #7A8DA1;
+  --accent: #002B49;
+  --ring: rgb(127 164 192 / 0.35);
+
+  --background: #06111B;
+  --foreground: #E8EEF4;
+  --card: #0F2131;
+  --card-foreground: #E8EEF4;
+  color-scheme: dark;
+}
+
+/* Escala tipográfica profesional: 16px estándar */
+html {
+  font-size: 16px;
+}
+@media (min-width: 2200px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rh-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px 0 rgb(0 43 73 / 0.04), 0 1px 2px -1px rgb(0 43 73 / 0.03);
+  transition: all 0.15s ease;
+}
+
+.rh-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 12px -2px rgb(0 43 73 / 0.06);
+}
+
+.rh-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border);
+}
+
+/* REGLA DE CONTRASTE HERA APPAREL: Botones Primarios y Navy con texto blanco */
+.bg-navy-900,
+.bg-navy-800,
+.bg-navy-700,
+.bg-primary,
+.bg-\[\#002B49\],
+.bg-\[\#001D32\],
+.bg-\[\#003456\] {
+  color: #ffffff !important;
+}
+
+.bg-navy-900 *,
+.bg-navy-800 *,
+.bg-navy-700 *,
+.bg-primary *,
+.bg-\[\#002B49\] *,
+.bg-\[\#001D32\] *,
+.bg-\[\#003456\] * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* ============================================================
+   IMPRESIÓN OFICIAL · RECIBO DE NÓMINA CFDI 4.0
+   Caja segura 190 × 259 mm: cabe exacto en Carta y en A4 en 1 sola página.
+   ============================================================ */
+@media print {
+  @page {
+    size: portrait;
+    margin: 8mm;
+  }
+
+  /* 1. Ocultar absolutamente todo lo que no sea el recibo o un ancestro */
+  header,
+  aside,
+  nav,
+  footer,
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  body:has(#recibo-cfdi-print) *:not(:has(#recibo-cfdi-print)):not(#recibo-cfdi-print):not(#recibo-cfdi-print *) {
+    display: none !important;
+  }
+
+  /* 2. Aplanar la ruta html → body → layout → overlay para eliminar espacio vertical */
+  html,
+  body,
+  html:has(#recibo-cfdi-print),
+  body:has(#recibo-cfdi-print),
+  body:has(#recibo-cfdi-print) *:has(#recibo-cfdi-print) {
+    position: static !important;
+    display: block !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Anula la escala 2K (18px) en papel para que entre en 1 sola hoja */
+  html,
+  html:has(#recibo-cfdi-print) {
+    font-size: 11px !important;
+  }
+
+  /* 3. El contenedor del modal */
+  .print-modal-container {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    inset: auto !important;
+  }
+
+  /* 4. El recibo: una sola hoja, centrado, tipografía y bordes institucionales */
+  #recibo-cfdi-print {
+    position: static !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 190mm !important;
+    margin: 0 auto !important;
+    padding: 6mm 8mm !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1pt solid #002B49 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+    font-size: 9pt !important;
+    line-height: 1.35 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #recibo-cfdi-print * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #recibo-cfdi-print > * + * { 
+    margin-top: 3.5mm !important; 
+  }
+  
+  #recibo-cfdi-print > :last-child { 
+    margin-bottom: 0 !important; 
+  }
+
+  #recibo-cfdi-print .no-print,
+  #recibo-cfdi-print button { 
+    display: none !important; 
+  }
+
+  /* Encabezado + logo HERA Apparel en navy sólido */
+  #recibo-cfdi-print > :first-child {
+    border-bottom: 1.5pt solid #002B49 !important;
+    padding-bottom: 3mm !important;
+  }
+  
+  #recibo-cfdi-print h3 {
+    font-size: 13pt !important;
+    color: #002B49 !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.01em;
+  }
+
+  /* Datos del trabajador: 4 columnas fijas */
+  #recibo-cfdi-print .bg-slate-50 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    background: #F5F7FA !important;
+    border-radius: 4px !important;
+    border-left: 3pt solid #002B49 !important;
+    padding: 2.5mm 3.5mm !important;
+  }
+
+  /* Percepciones | Deducciones: siempre lado a lado */
+  #recibo-cfdi-print .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4mm !important;
+  }
+  
+  #recibo-cfdi-print .sm\:grid-cols-2 > div {
+    border: 0.75pt solid #CBD5E1 !important;
+    border-radius: 4px !important;
+    padding: 2.5mm 3mm !important;
+  }
+  
+  #recibo-cfdi-print .sm\:grid-cols-2 > div > span:first-child {
+    margin: -2.5mm -3mm 1.5mm !important;
+    padding: 1.5mm 3mm !important;
+    background: #EEF4F8 !important;
+    color: #002B49 !important;
+    border-bottom: 1pt solid #002B49 !important;
+    font-size: 7.5pt !important;
+    letter-spacing: 0.08em !important;
+    display: block !important;
+    font-weight: bold !important;
+  }
+  
+  #recibo-cfdi-print .sm\:grid-cols-2 .justify-between {
+    padding: 0.6mm 0 !important;
+    border-bottom: 0.5pt solid #E2E8F0 !important;
+  }
+  
+  #recibo-cfdi-print .sm\:grid-cols-2 .justify-between:last-child {
+    border-bottom: 0 !important;
+    border-top: 1pt solid #002B49 !important;
+    margin-top: 1mm !important;
+    padding-top: 1.5mm !important;
+    font-weight: bold !important;
+  }
+
+  /* Valores numéricos en negro/marino nítido */
+  #recibo-cfdi-print .text-emerald-600,
+  #recibo-cfdi-print .text-emerald-400,
+  #recibo-cfdi-print .text-rose-600,
+  #recibo-cfdi-print .text-rose-500,
+  #recibo-cfdi-print .text-slate-500,
+  #recibo-cfdi-print .text-slate-400 { 
+    color: #0F172A !important; 
+  }
+
+  #recibo-cfdi-print .tabular-nums,
+  #recibo-cfdi-print .font-mono {
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+  }
+
+  /* Neto: marco corporativo navy */
+  #recibo-cfdi-print .bg-slate-900 {
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    border: 1.5pt solid #002B49 !important;
+    border-radius: 6px !important;
+    padding: 3mm 4mm !important;
+  }
+  
+  #recibo-cfdi-print .bg-slate-900 .text-2xl,
+  #recibo-cfdi-print .bg-slate-900 .text-3xl {
+    font-size: 16pt !important;
+    color: #002B49 !important;
+    font-weight: 900 !important;
+  }
+  
+  #recibo-cfdi-print .bg-white\/10 {
+    background: transparent !important;
+    border: 0.5pt solid #002B49 !important;
+    color: #002B49 !important;
+    padding: 0.6mm 2mm !important;
+  }
+
+  /* Timbre fiscal: sello digital completo */
+  #recibo-cfdi-print > :nth-last-child(2) {
+    font-size: 6.5pt !important;
+    line-height: 1.35 !important;
+    border-top: 0.75pt solid #CBD5E1 !important;
+    padding-top: 2.5mm !important;
+  }
+  
+  #recibo-cfdi-print .truncate {
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+    word-break: break-all !important;
+  }
+}
